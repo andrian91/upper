@@ -36,6 +36,7 @@ cd /www/wwwroot/syafana-rapor
 npm install --omit=dev
 npm run db:init      # membuat semua tabel
 npm run db:seed      # akun admin + tahun ajaran + 12 kelas + mapel bawaan
+npm run db:dummy     # (opsional, masa uji coba) data dummy — hapus dengan: npm run db:dummy:reset
 npm test             # uji cepat mesin komentar (opsional)
 ```
 

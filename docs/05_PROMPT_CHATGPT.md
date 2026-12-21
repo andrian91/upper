@@ -8,6 +8,7 @@ ChatGPT **membaca dan mengubah repository langsung**, tanpa menempel file. Semua
 | `docs/06_SPESIFIKASI_FITUR.md` | Spesifikasi detail Fitur 1–11 dan S (termasuk ukuran tata letak PDF dari aplikasi lama) |
 | `docs/04_HANDOFF_CHATGPT.md` | Arsitektur, daftar API, roadmap |
 | `docs/02_STRUKTUR_DATABASE.md` | Tabel & relasi |
+| `docs/07_DATA_DUMMY.md` + `scripts/seed-dummy.js` | Data dummy sesuai SYAFANA REPORT GENERATOR untuk menguji setiap fitur |
 
 ---
 
@@ -18,8 +19,14 @@ ChatGPT **membaca dan mengubah repository langsung**, tanpa menempel file. Semua
 2. Buat *Environment* untuk repo `andrian91/upper`. Di *Setup script* isi:
    ```bash
    npm install
+   # agar Codex bisa menguji dengan database + data dummy:
+   sudo apt-get update -qq && sudo apt-get install -y -qq mariadb-server
+   sudo service mariadb start || (sudo mkdir -p /run/mysqld && sudo chown mysql:mysql /run/mysqld && (sudo mysqld_safe --user=mysql &) && sleep 6)
+   sudo mysql -e "CREATE DATABASE IF NOT EXISTS syafana_rapor CHARACTER SET utf8mb4; CREATE USER IF NOT EXISTS 'syafana_rapor'@'localhost' IDENTIFIED BY 'testpass123'; GRANT ALL ON syafana_rapor.* TO 'syafana_rapor'@'localhost';"
+   cp .env.example .env
+   sed -i 's/^DB_PASSWORD=.*/DB_PASSWORD=testpass123/; s/^JWT_SECRET=.*/JWT_SECRET=codex_local_test_secret_1234567890/' .env
+   npm run db:init && npm run db:seed && npm run db:dummy
    ```
-   (Opsional, agar Codex bisa menguji dengan database: tambahkan pemasangan MariaDB/MySQL di setup script bila environment mendukung.)
 3. Codex mengerjakan tugas di salinan repo, lalu Anda menekan **Create PR** → periksa → **Merge** di GitHub.
 
 **Pilihan B — Chat ChatGPT biasa dengan konektor GitHub:**
@@ -35,7 +42,7 @@ Repository: andrian91/upper (branch main) — aplikasi rapor "Syafana Rapor" (No
 berjalan di https://regen.syafana.sch.id di server aaPanel.
 
 1. Baca AGENTS.md, README.md, docs/04_HANDOFF_CHATGPT.md, docs/02_STRUKTUR_DATABASE.md, dan docs/06_SPESIFIKASI_FITUR.md.
-2. Telusuri kode di server.js, src/ dan public/js/ sampai kamu paham alurnya.
+2. Telusuri kode di server.js, src/ dan public/js/ sampai kamu paham alurnya. Data uji: docs/07_DATA_DUMMY.md (npm run db:dummy).
 3. Ikuti semua aturan di AGENTS.md untuk setiap perubahan.
 4. Balas dengan: (a) ringkasan arsitektur 5 poin, (b) daftar fitur yang sudah ada,
    (c) hal yang menurutmu perlu diperbaiki lebih dulu (bug/keamanan) bila ada.
@@ -72,6 +79,13 @@ Urutan yang disarankan & prompt siap salin:
 | 12 | `Kerjakan Fitur 10 (jalan di educore.syafana.sch.id/rapor) dari docs/06_SPESIFIKASI_FITUR.md. Ikuti AGENTS.md, buat PR.` |
 
 ---
+
+## PROMPT UJI DENGAN DATA DUMMY
+
+```
+Di repository andrian91/upper: jalankan npm run db:init, db:seed, dan db:dummy, lalu uji alur di docs/07_DATA_DUMMY.md bagian
+"Skenario uji" lewat API (curl). Laporkan yang gagal atau janggal, perbaiki sesuai AGENTS.md, buat PR.
+```
 
 ## PROMPT PERUBAHAN KECIL (permintaan guru)
 

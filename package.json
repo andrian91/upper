@@ -9,9 +9,13 @@
     "dev": "node --watch server.js",
     "db:init": "node scripts/init-db.js",
     "db:seed": "node scripts/seed.js",
-    "test": "node scripts/test-comment.js"
+    "test": "node scripts/test-comment.js",
+    "db:dummy": "node scripts/seed-dummy.js",
+    "db:dummy:reset": "node scripts/seed-dummy.js --reset"
   },
-  "engines": { "node": ">=18" },
+  "engines": {
+    "node": ">=18"
+  },
   "dependencies": {
     "bcryptjs": "^2.4.3",
     "compression": "^1.7.4",

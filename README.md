@@ -8,6 +8,7 @@ cp .env.example .env          # isi DB_* dan JWT_SECRET
 npm install
 npm run db:init               # buat tabel
 npm run db:seed               # admin + tahun ajaran + 12 kelas + mapel bawaan
+npm run db:dummy              # (opsional) data dummy sesuai SYAFANA REPORT GENERATOR
 npm start                     # http://localhost:3000
 ```
 Masuk dengan **vp / bella** (login sementara, lihat `FIXED_LOGIN` di `.env`).
@@ -21,6 +22,7 @@ Masuk dengan **vp / bella** (login sementara, lihat `FIXED_LOGIN` di `.env`).
 | `docs/04_HANDOFF_CHATGPT.md` | Arsitektur, API, konvensi, roadmap |
 | `docs/05_PROMPT_CHATGPT.md` | Prompt untuk ChatGPT/Codex yang membaca repo ini langsung |
 | `docs/06_SPESIFIKASI_FITUR.md` | Spesifikasi fitur lanjutan (dikerjakan per Pull Request) |
+| `docs/07_DATA_DUMMY.md` | Data dummy untuk uji coba + daftar akun guru/wali dummy |
 | `AGENTS.md` | Aturan dan konteks untuk AI yang mengerjakan repo ini |
 | `database/schema.sql` | Skema MySQL lengkap |
 

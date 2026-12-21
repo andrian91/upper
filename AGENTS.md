@@ -36,7 +36,8 @@ public/js/api.js            API.get/post/put/del/upload, esc, toast, debounce, i
 public/js/app.js            semua layar: viewLogin, viewHome, viewClass, viewSubject, viewGrade, viewReport, viewAdmin, viewAccount + route()
 public/js/report.js         window.ReportRender(data) -> HTML halaman A4
 database/schema.sql, database/seed.sql, scripts/init-db.js, scripts/seed.js, scripts/test-comment.js
-docs/01..05
+scripts/seed-dummy.js       DATA DUMMY sesuai artifact (npm run db:dummy / db:dummy:reset); isi data di src/services/dummyData.js
+docs/01..07                 (07 = daftar data & akun dummy)
 
 ## Database (MySQL, utf8mb4, InnoDB, FK ON DELETE CASCADE)
 users(id, username UK, full_name, email, password_hash, role ENUM admin|wali|guru, is_active, last_login_at)
@@ -54,6 +55,10 @@ report_records(id, subject_id FK, student_id FK, UNIQUE(subject_id,student_id), 
 ratings(id, record_id FK, competency_id FK, aspect 0|1|2 (Tahfizh: 0 Tahfizh, 1 Tajwid, 2 Makhraj), grade ENUM A|B|C|D|NA, score DECIMAL(5,2)), UNIQUE(record_id,competency_id,aspect)
 settings(setting_key PK, setting_value): school_name, footer_doc_no, footer_issued, footer_revision, principal_name, report_place, grade_a_min 93, grade_b_min 84, grade_c_min 75
 audit_logs(id, user_id, action, entity, entity_id, detail JSON, created_at)
+
+## Data dummy
+- Siswa dummy: NIS diawali "9" (mis. 9010001). Akun dummy: email @dummy.syafana.sch.id. Dihapus bersih dengan npm run db:dummy:reset.
+- Jangan pernah menghapus data yang BUKAN dummy di skrip dummy.
 
 ## Aturan bisnis penting
 - 1 mapel di 1 kelas = 1 halaman rapor. Kelas 10 = 18 halaman (G10), kelas 11–12 = 15 halaman (G12).
@@ -80,5 +85,6 @@ audit_logs(id, user_id, action, entity, entity_id, detail JSON, created_at)
    (c) perintah deploy ke server: git pull, npm install --omit=dev, jalankan migrasi bila ada, restart Node Project.
 9. Jangan menulis password/rahasia nyata di kode; pakai .env.
 10. Bila ada yang kurang jelas, tanyakan dulu maksimal 3 pertanyaan sebelum menulis kode.
-11. Sebelum PR: jalankan `npm install`, `node --check` pada file JS yang diubah, dan `npm test`. Bila ada MySQL di lingkungan kerja, jalankan juga `npm run db:init && npm run db:seed` lalu uji endpoint dengan curl (login vp / bella).
+11. Sebelum PR: jalankan `npm install`, `node --check` pada file JS yang diubah, dan `npm test`. Bila ada MySQL di lingkungan kerja, jalankan juga `npm run db:init && npm run db:seed && npm run db:dummy` lalu uji endpoint dengan curl memakai data dummy (admin vp / bella; guru mis. bu.sari, wali mis. wali.101, password guru12345 — lihat docs/07_DATA_DUMMY.md).
+    Fitur baru yang menambah data (tabel/kolom) WAJIB ikut memperbarui scripts/seed-dummy.js agar data dummy tetap lengkap.
 12. Spesifikasi detail tiap fitur ada di docs/06_SPESIFIKASI_FITUR.md — baca bagian fitur yang diminta sebelum mulai.
