@@ -18,7 +18,8 @@ Masuk dengan **vp / bella** (login sementara, lihat `FIXED_LOGIN` di `.env`).
 | `docs/01_MODUL_PENGGUNAAN.md` | Panduan langkah demi langkah untuk admin, wali kelas, guru |
 | `docs/02_STRUKTUR_DATABASE.md` | ERD, penjelasan tabel & relasi, contoh query |
 | `docs/03_DEPLOY_AAPANEL.md` | Instalasi di server aaPanel (Node Project / PM2, SSL, backup) |
-| `docs/04_HANDOFF_CHATGPT.md` | Arsitektur, API, konvensi, roadmap — tempel ke ChatGPT untuk melanjutkan |
+| `docs/04_HANDOFF_CHATGPT.md` | Arsitektur, API, konvensi, roadmap |
+| `docs/05_PROMPT_CHATGPT.md` | Paket prompt siap tempel untuk melanjutkan di ChatGPT (konteks + 11 fitur + debug) |
 | `database/schema.sql` | Skema MySQL lengkap |
 
 ## Fitur
