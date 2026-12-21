@@ -15,10 +15,36 @@ function limited(ip) {
   return t.n > 20;
 }
 
+/* LOGIN SEMENTARA (hardcode) selama regen.syafana.sch.id berjalan sendiri.
+ * Username/password tetap: vp / bella -> masuk sebagai admin.
+ * Bisa diganti lewat .env (FIXED_LOGIN_USER / FIXED_LOGIN_PASS) atau dimatikan: FIXED_LOGIN=off
+ * Nanti diganti login dari EduCore (SSO). */
+const FIXED_ON = String(process.env.FIXED_LOGIN || 'on').toLowerCase() !== 'off';
+const FIXED_USER = process.env.FIXED_LOGIN_USER || 'vp';
+const FIXED_PASS = process.env.FIXED_LOGIN_PASS || 'bella';
+async function fixedUser() {
+  let u = await one('SELECT * FROM users WHERE username = ?', [FIXED_USER]);
+  if (!u) {
+    await q("INSERT INTO users (username, full_name, role, password_hash) VALUES (?, 'Vice Principal', 'admin', ?)", [FIXED_USER, await bcrypt.hash(FIXED_PASS, 10)]);
+    u = await one('SELECT * FROM users WHERE username = ?', [FIXED_USER]);
+  } else if (u.role !== 'admin' || !u.is_active) {
+    await q("UPDATE users SET role = 'admin', is_active = 1 WHERE id = ?", [u.id]);
+    u.role = 'admin'; u.is_active = 1;
+  }
+  return u;
+}
+
 router.post('/login', wrap(async (req, res) => {
   if (limited(req.ip)) throw new HttpError(429, 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.');
   const { username, password } = req.body || {};
   if (!username || !password) throw bad('Username dan password wajib diisi.');
+  if (FIXED_ON && String(username).trim() === FIXED_USER && String(password) === FIXED_PASS) {
+    const fu = await fixedUser();
+    await q('UPDATE users SET last_login_at = NOW() WHERE id = ?', [fu.id]);
+    res.cookie(COOKIE, sign(fu), { httpOnly: true, sameSite: 'lax', secure: req.secure, maxAge: 7 * 24 * 3600 * 1000 });
+    audit(fu.id, 'login', 'user', fu.id, { fixed: true });
+    return res.json({ user: { id: fu.id, username: fu.username, full_name: fu.full_name, role: fu.role } });
+  }
   const u = await one('SELECT * FROM users WHERE username = ?', [String(username).trim()]);
   if (!u || !u.is_active || !(await bcrypt.compare(String(password), u.password_hash))) throw new HttpError(401, 'Username atau password salah.');
   await q('UPDATE users SET last_login_at = NOW() WHERE id = ?', [u.id]);

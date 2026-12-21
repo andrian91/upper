@@ -5,10 +5,10 @@ const bcrypt = require('bcryptjs');
 const { q, one, pool } = require('../src/config/db');
 const { seedYear } = require('../src/services/seeder');
 (async () => {
-  const u = process.env.ADMIN_USERNAME || 'admin';
+  const u = process.env.ADMIN_USERNAME || 'vp';
   if (!(await one('SELECT id FROM users WHERE username = ?', [u]))) {
     await q("INSERT INTO users (username, full_name, role, password_hash) VALUES (?,?, 'admin', ?)",
-      [u, process.env.ADMIN_NAME || 'Administrator', await bcrypt.hash(process.env.ADMIN_PASSWORD || 'GantiSegera123!', 10)]);
+      [u, process.env.ADMIN_NAME || 'Vice Principal', await bcrypt.hash(process.env.ADMIN_PASSWORD || 'bella', 10)]);
     console.log('✓ akun admin dibuat: ' + u);
   } else console.log('• akun admin sudah ada');
   const name = process.env.ACADEMIC_YEAR || '2026/2027', sem = Number(process.env.SEMESTER || 1);

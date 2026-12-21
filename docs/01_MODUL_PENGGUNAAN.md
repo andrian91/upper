@@ -16,8 +16,7 @@ Ada tiga peran:
 
 ### Langkah A1. Masuk pertama kali
 1. Buka alamat aplikasi (mis. `https://rapor.sekolah.sch.id`).
-2. Masuk dengan akun admin yang dibuat saat instalasi (lihat `docs/03_DEPLOY_AAPANEL.md`).
-3. Buka **Akun → Ganti password**, ganti password bawaan.
+2. Masuk dengan **username `vp`, password `bella`** (login sementara, berperan sebagai admin).
 
 ### Langkah A2. Atur data sekolah
 1. Menu **Admin → Pengaturan**.

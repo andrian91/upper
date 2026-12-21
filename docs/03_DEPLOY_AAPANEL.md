@@ -23,8 +23,7 @@ Kebutuhan: VPS Linux dengan aaPanel, **Node.js 18 atau lebih baru**, **MySQL 8 /
    DB_PASSWORD=<password database>
    DB_NAME=syafana_rapor
    JWT_SECRET=<teks acak minimal 32 karakter>
-   ADMIN_USERNAME=admin
-   ADMIN_PASSWORD=<password admin awal>
+   FIXED_LOGIN=on            # login sementara vp / bella
    ACADEMIC_YEAR=2026/2027
    SEMESTER=1
    ```

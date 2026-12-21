@@ -10,7 +10,7 @@ npm run db:init               # buat tabel
 npm run db:seed               # admin + tahun ajaran + 12 kelas + mapel bawaan
 npm start                     # http://localhost:3000
 ```
-Masuk dengan `ADMIN_USERNAME` / `ADMIN_PASSWORD` dari `.env`.
+Masuk dengan **vp / bella** (login sementara, lihat `FIXED_LOGIN` di `.env`).
 
 ## Dokumentasi
 | File | Isi |
