@@ -21,7 +21,7 @@ Masuk dengan **vp / bella** (login sementara, lihat `FIXED_LOGIN` di `.env`).
 | `docs/04_HANDOFF_CHATGPT.md` | Arsitektur, API, konvensi, roadmap |
 | `docs/05_PROMPT_CHATGPT.md` | Prompt untuk ChatGPT/Codex yang membaca repo ini langsung |
 | `docs/06_SPESIFIKASI_FITUR.md` | Spesifikasi fitur lanjutan (dikerjakan per Pull Request) |
-| `AGENTS.md` | Aturan | `docs/05_PROMPT_CHATGPT.md` | Paket prompt siap tempel untuk melanjutkan di ChatGPT (konteks + 11 fitur + debug) | konteks untuk AI yang mengerjakan repo ini |
+| `AGENTS.md` | Aturan dan konteks untuk AI yang mengerjakan repo ini |
 | `database/schema.sql` | Skema MySQL lengkap |
 
 ## Fitur
